@@ -7,6 +7,10 @@ CREATE TABLE IF NOT EXISTS recovery_cases(id TEXT PRIMARY KEY,allocation TEXT,re
 '''
 def handle(db,x):
  op=x['op']
+ if op in ('capsule-sign','packet-sign','contract-sign'):
+  return packet.sign_capsule(db,x)
+ if op in ('packet-receipt','capsule-receipt'):
+  return packet.receipt(db,x)
  if op=='packet-latch':
   return packet.latch_mode(db,x)
  if op=='packet-execute':

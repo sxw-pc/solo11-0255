@@ -22,6 +22,12 @@
 
 入口：`python -m devicecourt runtime --db state.sqlite --fixture fixtures/runtime_normal.json`。
 
+### 可签发指令包庭
+
+两种签过的交付合同把客户操作数反向翻译成目标板的 3 字节 `[mode,x,y]` 指令包。镜像胶囊只发布一串字节给两板并锁一个公共硬件模式；定向合同按板各自生成已锁胶囊。执行时始终用目标板现役原始解码器还原每条操作数，并核验板卡、分配代际与原始字节。
+
+入口：`python -m devicecourt runtime --db state.sqlite --fixture fixtures/packet_batch_latch.json`，操作 `capsule-sign`、`packet-execute`、`packet-receipt`。持久化：packet_capsules,packet_capsule_boards,packet_capsule_commands,packet_permits,packet_deliveries 分别保存合同、板卡绑定、批准字节、执行许可与已交付回执。
+
 ## 首版业务能力
 
 1. **插件代际登记**：插件代际登记 的独立裁定：插件 UID 与代际递增后接纳设备清单。失败边界：插件代际登记 的异常输入或迟到事实：旧进程心跳不可复活被换掉的设备
