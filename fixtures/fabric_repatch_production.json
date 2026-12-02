@@ -1,0 +1,379 @@
+[
+  {
+    "command": "inventory",
+    "input": {
+      "event_id": "plugin",
+      "op": "plugin-register",
+      "id": "plugin",
+      "uid": "plugin-a",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "inventory",
+    "input": {
+      "event_id": "id-S",
+      "op": "device-identify",
+      "id": "S",
+      "plugin": "plugin",
+      "epoch": 1,
+      "slot": "S",
+      "serial": "board-S",
+      "model": "synthetic-fabric",
+      "topology": "row-1"
+    }
+  },
+  {
+    "command": "inventory",
+    "input": {
+      "event_id": "id-G",
+      "op": "device-identify",
+      "id": "G",
+      "plugin": "plugin",
+      "epoch": 1,
+      "slot": "G",
+      "serial": "board-G",
+      "model": "synthetic-fabric",
+      "topology": "row-1"
+    }
+  },
+  {
+    "command": "inventory",
+    "input": {
+      "event_id": "id-A",
+      "op": "device-identify",
+      "id": "A",
+      "plugin": "plugin",
+      "epoch": 1,
+      "slot": "A",
+      "serial": "board-A",
+      "model": "synthetic-fabric",
+      "topology": "row-1"
+    }
+  },
+  {
+    "command": "inventory",
+    "input": {
+      "event_id": "id-B",
+      "op": "device-identify",
+      "id": "B",
+      "plugin": "plugin",
+      "epoch": 1,
+      "slot": "B",
+      "serial": "board-B",
+      "model": "synthetic-fabric",
+      "topology": "row-1"
+    }
+  },
+  {
+    "command": "inventory",
+    "input": {
+      "event_id": "id-C",
+      "op": "device-identify",
+      "id": "C",
+      "plugin": "plugin",
+      "epoch": 1,
+      "slot": "C",
+      "serial": "board-C",
+      "model": "synthetic-fabric",
+      "topology": "row-1"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "plug-sa",
+      "op": "plug",
+      "cable": "sa",
+      "left": {
+        "device": "S",
+        "port": "0",
+        "epoch": 1
+      },
+      "right": {
+        "device": "A",
+        "port": "0",
+        "epoch": 1
+      }
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "plug-ga",
+      "op": "plug",
+      "cable": "ga",
+      "left": {
+        "device": "A",
+        "port": "1",
+        "epoch": 1
+      },
+      "right": {
+        "device": "G",
+        "port": "0",
+        "epoch": 1
+      }
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "plug-sb",
+      "op": "plug",
+      "cable": "sb",
+      "left": {
+        "device": "S",
+        "port": "1",
+        "epoch": 1
+      },
+      "right": {
+        "device": "B",
+        "port": "0",
+        "epoch": 1
+      }
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "plug-gb",
+      "op": "plug",
+      "cable": "gb",
+      "left": {
+        "device": "B",
+        "port": "1",
+        "epoch": 1
+      },
+      "right": {
+        "device": "G",
+        "port": "1",
+        "epoch": 1
+      }
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-open",
+      "op": "plan-open",
+      "plan": "wo-prod-1",
+      "license": "production",
+      "target": {
+        "G.0": [
+          "B",
+          "2"
+        ],
+        "G.1": [
+          "A",
+          "1"
+        ]
+      },
+      "steps": [
+        {
+          "action": "plug",
+          "cable": "sc",
+          "left": {
+            "device": "S",
+            "port": "2",
+            "epoch": 1
+          },
+          "right": {
+            "device": "C",
+            "port": "0",
+            "epoch": 1
+          }
+        },
+        {
+          "action": "plug",
+          "cable": "gc",
+          "left": {
+            "device": "C",
+            "port": "1",
+            "epoch": 1
+          },
+          "right": {
+            "device": "G",
+            "port": "2",
+            "epoch": 1
+          }
+        },
+        {
+          "action": "unplug",
+          "cable": "ga"
+        },
+        {
+          "action": "plug",
+          "cable": "ga",
+          "left": {
+            "device": "B",
+            "port": "2",
+            "epoch": 1
+          },
+          "right": {
+            "device": "G",
+            "port": "0",
+            "epoch": 1
+          }
+        },
+        {
+          "action": "unplug",
+          "cable": "gb"
+        },
+        {
+          "action": "plug",
+          "cable": "gb",
+          "left": {
+            "device": "A",
+            "port": "1",
+            "epoch": 1
+          },
+          "right": {
+            "device": "G",
+            "port": "1",
+            "epoch": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-1",
+      "op": "plan-step",
+      "plan": "wo-prod-1"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-2",
+      "op": "plan-step",
+      "plan": "wo-prod-1"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-3",
+      "op": "plan-step",
+      "plan": "wo-prod-1"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-4",
+      "op": "plan-step",
+      "plan": "wo-prod-1"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-5",
+      "op": "plan-step",
+      "plan": "wo-prod-1"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-6",
+      "op": "plan-step",
+      "plan": "wo-prod-1"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-service",
+      "op": "service-release",
+      "plan": "wo-prod-1"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-status",
+      "op": "plan-status",
+      "plan": "wo-prod-1"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-after-a",
+      "op": "route",
+      "source": "S",
+      "destination": "G",
+      "via": "A",
+      "payload": "customer"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-after-b",
+      "op": "route",
+      "source": "S",
+      "destination": "G",
+      "via": "B",
+      "payload": "customer"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-after-c",
+      "op": "route",
+      "source": "S",
+      "destination": "G",
+      "via": "C",
+      "payload": "customer"
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "late-old-ga",
+      "op": "plug",
+      "cable": "late-ga",
+      "left": {
+        "device": "A",
+        "port": "1",
+        "epoch": 1
+      },
+      "right": {
+        "device": "G",
+        "port": "0",
+        "epoch": 1
+      }
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "late-reuse-ga",
+      "op": "plug",
+      "cable": "ga",
+      "left": {
+        "device": "A",
+        "port": "1",
+        "epoch": 1
+      },
+      "right": {
+        "device": "G",
+        "port": "0",
+        "epoch": 1
+      }
+    }
+  },
+  {
+    "command": "fabric",
+    "input": {
+      "event_id": "wo-prod-final",
+      "op": "status"
+    }
+  }
+]
